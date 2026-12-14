@@ -307,7 +307,7 @@ docs/references/asset-sources.md
 Final acknowledgements are later copied into:
 
 ```text
-docs/references/credits.md
+docs/references/Credits.md
 ```
 
 ---

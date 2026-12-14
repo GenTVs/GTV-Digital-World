@@ -23,6 +23,24 @@
 
 ---
 
+## Completion sprint from build 11
+
+The following order governs implementation after the handoff audit. The detailed phase lists below retain the product requirements. Each row depends on the previous gate. Build and update the master checklist and testing record at each gate.
+
+| Milestone | Complexity | Gate |
+|---|---|---|
+| 1. Prototype baseline | Small | Clean install and build; run the desktop terminal and two-room round trip. Passed on 2026-12-14. |
+| 2. Save and explorer profile | Medium | Register a name, autosave, refresh and resume the same explorer; reset and register anew. Handle unreadable or unavailable storage without blocking boot. |
+| 3. Finite mission and reward data | Large | Exercise the eight ordered transitions with fixtures; reject skipped steps and duplicate rewards, track required fragments, achievements and Codex, reach Level 10 and exactly 100% at completion. |
+| 4. Five playable rooms and loading | Large | Build the Hub and four sectors with reusable Canvas pieces. Walk entrances and exits; verify spawns, collision, locked access after reload, first visits and cached returns. Exercise real asset loading and applicable preload. |
+| 5. Player-facing screens | Large | Start through boot, welcome, intro and registration. Resume through welcome. Use HUD, dialogue, missions, Profile, Codex, settings and notifications by keyboard; overlays suspend play and close cleanly. |
+| 6. Mission interactions | Large | Wire objectives, story objects and one-time rewards to rooms. Play missions 1-4, check archive and synchronization prerequisites with saved fixtures. Reserve the Arcade success event and ending for the next gates. |
+| 7. Arcade | Medium | Complete mission 5 through one mini-game; retry after failure, replay without duplicate rewards, then complete missions 6-7 through required knowledge and fragment recovery. |
+| 8. Synchronization and ending | Medium | From a fresh save finish all eight missions in order without grinding. Verify restored Hub, Level 10, 100%, ending, credits, refresh and post-game room visits and Arcade replay. |
+| 9. Presentation and controls | Medium | Verify player facing, idle/walk, local fonts, readable layouts, touch movement/interaction, music, SFX and saved volume controls on desktop and touch layouts. Record asset sources. |
+| 10. Release and freeze | Large | Clean install/build, fresh/resumed/reset runs, production subpath and deployed Pages smoke tests, README, attributions and release review. Close blockers, record v1.0.0 completion, then maintenance only. |
+
+
 # 🧠 Phase 1 - Blueprint
 
 **Goal:** Define the game before production.

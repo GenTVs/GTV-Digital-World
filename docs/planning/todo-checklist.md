@@ -50,8 +50,8 @@
 - [x] Temporary floor tile
 - [x] Temporary wall tile
 - [x] Temporary door
-- [ ] Temporary terminal
-- [ ] Temporary interactive object
+- [x] Temporary terminal
+- [x] Temporary interactive object
 
 Do not create final pixel art yet unless a specific asset is required to continue.
 
@@ -73,7 +73,7 @@ Do not create final pixel art yet unless a specific asset is required to continu
 - [ ] Load Dosis
 - [ ] Load branding
 - [x] Create main JavaScript entry
-- [ ] Create application state
+- [x] Create prototype application state
 - [x] Create game loop
 - [x] Draw first temporary object to Canvas
 
@@ -133,12 +133,12 @@ Do not create final pixel art yet unless a specific asset is required to continu
 
 ## Loading
 
-- [x] Create asset loader
+- [x] Create simulated room loader
 - [x] Create loading progress state
 - [x] Create loading overlay
-- [x] Load destination bundle
-- [x] Cache loaded assets
-- [x] Test background preloading
+- [ ] Load real destination bundle
+- [x] Cache simulated room readiness
+- [ ] Exercise background preloading through gameplay
 
 ---
 
@@ -161,7 +161,7 @@ Do not begin large-scale final asset production until this milestone works relia
 - [x] Room / Map System
 - [x] Interaction System
 - [x] Transition System
-- [x] Asset Loading System
+- [ ] Production asset loading and caching
 - [x] State Management
 - [ ] Save System
 - [ ] Player Profile System

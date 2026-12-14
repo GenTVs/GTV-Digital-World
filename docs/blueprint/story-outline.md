@@ -427,7 +427,7 @@ Version 1.0 ends here.
 ```text
 Mission 1 - Establish Connection
 Mission 2 - Activate Mission Terminal
-Mission 3 - Restore Developer Terminal
+Mission 3 - Restore Developer Lab
 Mission 4 - Reconnect Community Hall
 Mission 5 - Reactivate Arcade
 Mission 6 - Recover Knowledge Archive
