@@ -1,122 +1,113 @@
 import { setupInput, clearInput, getMovementDirection } from "./input.js";
 import { state } from "./state.js";
 import { player } from "../entities/player.js";
-import { rooms } from "../rooms/index.js";
+import { rooms, canEnter } from "../rooms/index.js";
 import { collidesWithObstacle } from "../systems/collision.js";
 import { getNearbyInteractable } from "../systems/interaction.js";
 import { drawGame } from "../systems/renderer.js";
 import { transitionToRoom } from "../systems/transition.js";
+import { loadRoom } from "./loader.js";
+import { missions } from "../data/missions.js";
+import { progress } from "../systems/mission-system.js";
+import { bindJournal } from "../ui/journal.js";
+import { createStory } from "../ui/story.js";
 
-export function startGame(ui) {
+export function startGame(ui, explorer, persist, panels, sound) {
 	const ctx = ui.canvas.getContext("2d");
-
 	ctx.imageSmoothingEnabled = false;
+	const room = () => rooms[state.currentRoomId];
+	const canMove = () => !panels.dialog.open && !state.transitionActive;
+	const openCodex = bindJournal(ui, explorer, panels, persist, canMove);
+	const story = createStory(explorer, panels, updateProgress, openCodex);
+	let noticeTimeout;
 
-	function getCurrentRoom() {
-		return rooms[state.currentRoomId];
+	function notify(message, persistent = false) {
+		clearTimeout(noticeTimeout);
+		ui.notice.textContent = message;
+		if (!persistent) noticeTimeout = setTimeout(() => { ui.notice.textContent = ""; }, 6000);
 	}
 
-	function canMove() {
-		return !state.terminalOpen && !state.transitionActive;
+	function updateProgress(message = "", save = true) {
+		const stats = progress(explorer);
+		ui.explorerName.textContent = `${explorer.name} · Level ${stats.level}`;
+		ui.objective.textContent = missions[explorer.completed]?.objective ?? "Network restored. Explore any sector or replay the Arcade.";
+		ui.network.textContent = `${stats.restoration}% restored`;
+		ui.meter.value = stats.restoration;
+		if (message) {
+			notify(message);
+			sound?.effect();
+		}
+		if (save && !persist()) notify(`${message} Progress could not be saved in this browser.`.trim(), true);
+		const nextSector = Object.entries(rooms).find(([, entry]) => entry.required === explorer.completed);
+		if (nextSector) loadRoom(nextSector[0]).catch(() => {});
 	}
 
-	function openTerminal() {
-		state.terminalOpen = true;
-
+	async function handleInteraction() {
+		if (!canMove()) return;
+		const object = getNearbyInteractable(player, room());
+		if (!object) return;
 		clearInput();
 
-		ui.interactionPrompt.hidden = true;
-		ui.terminalPanel.hidden = false;
-	}
-
-	function closeTerminal() {
-		if (!state.terminalOpen) {
+		if (!object.targetRoom) {
+			story.inspect(object.id);
 			return;
 		}
 
-		state.terminalOpen = false;
-		ui.terminalPanel.hidden = true;
-	}
-
-	function handleInteraction() {
-		const object = getNearbyInteractable(player, getCurrentRoom());
-
-		if (!object) {
+		if (!canEnter(object.targetRoom, explorer.completed)) {
+			panels.open(`${object.label} locked`);
+			panels.paragraph(missions[rooms[object.targetRoom].required - 1].objective);
+			panels.button("Close", panels.close);
 			return;
 		}
 
-		if (object.type === "terminal") {
-			openTerminal();
+		try {
+			if (await transitionToRoom(object, ui)) {
+				if (!explorer.visits.includes(state.currentRoomId)) {
+					explorer.visits.push(state.currentRoomId);
+					updateProgress();
+				}
+			}
+		} catch {
+			notify("This sector could not load. Try the entrance again.");
 		}
-
-		if (object.type === "door") {
-			transitionToRoom(object, ui);
-		}
-	}
-
-	function updateInteractionPrompt() {
-		const object = getNearbyInteractable(player, getCurrentRoom());
-
-		if (state.terminalOpen || state.transitionActive || !object) {
-			ui.interactionPrompt.hidden = true;
-			return;
-		}
-
-		ui.interactionPrompt.textContent = `[E] ${object.label}`;
-		ui.interactionPrompt.hidden = false;
 	}
 
 	function updatePlayer(deltaTime) {
-		if (!canMove()) {
-			return;
-		}
-
+		player.walking = false;
+		if (!canMove()) return;
 		const movement = getMovementDirection();
-
-		if (movement.x === 0 && movement.y === 0) {
-			return;
-		}
-
-		const nextX = player.x + movement.x * player.speed * deltaTime;
-		const nextY = player.y + movement.y * player.speed * deltaTime;
-		const room = getCurrentRoom();
-
-		if (!collidesWithObstacle(player, room, nextX, player.y)) {
-			player.x = nextX;
-		}
-
-		if (!collidesWithObstacle(player, room, player.x, nextY)) {
-			player.y = nextY;
-		}
-	}
-	
-	function update(deltaTime) {
-		updatePlayer(deltaTime);
-		updateInteractionPrompt();
-	}
-
-	function draw() {
-		drawGame(ctx, ui.canvas, getCurrentRoom(), player);
+		if (!movement.x && !movement.y) return;
+		player.facing = movement.x ? (movement.x > 0 ? "right" : "left") : (movement.y > 0 ? "down" : "up");
+		const startX = player.x;
+		const startY = player.y;
+		const nextX = startX + movement.x * player.speed * deltaTime;
+		const nextY = startY + movement.y * player.speed * deltaTime;
+		if (!collidesWithObstacle(player, room(), nextX, startY)) player.x = nextX;
+		if (!collidesWithObstacle(player, room(), player.x, nextY)) player.y = nextY;
+		player.walking = player.x !== startX || player.y !== startY;
 	}
 
 	let lastTime = performance.now();
-
 	function gameLoop(currentTime) {
-		const deltaTime = Math.min((currentTime - lastTime) / 1000, 0.1);
-
+		updatePlayer(Math.min((currentTime - lastTime) / 1000, 0.05));
 		lastTime = currentTime;
-
-		update(deltaTime);
-		draw();
-
+		const object = canMove() && getNearbyInteractable(player, room());
+		ui.interactionPrompt.hidden = !object;
+		ui.interact.disabled = !object;
+		if (object) {
+			const locked = object.targetRoom && !canEnter(object.targetRoom, explorer.completed);
+			const text = `${object.label}${locked ? " · Locked" : ""}`;
+			if (ui.interactionPrompt.textContent !== text) ui.interactionPrompt.textContent = text;
+		}
+		drawGame(ctx, ui.canvas, room(), player, explorer, currentTime);
 		requestAnimationFrame(gameLoop);
 	}
 
-	setupInput(handleInteraction, closeTerminal, canMove);
-	ui.closeTerminalButton.addEventListener("click", closeTerminal);
-
+	setupInput(handleInteraction, canMove, ui.directionButtons);
+	ui.interact.addEventListener("click", handleInteraction);
+	panels.onOpen = clearInput;
+	updateProgress("", false);
+	if (!persist()) ui.notice.textContent = "This browser could not save your progress.";
+	if (explorer.completed === 8 && !explorer.endingSeen) story.ending();
 	requestAnimationFrame(gameLoop);
-
-	console.log("GTV Digital World initialized.");
-	console.log("Canvas ready:", ui.canvas.width, ui.canvas.height);
 }

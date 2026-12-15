@@ -1,67 +1,46 @@
 const keys = new Set();
+const touchKeys = new Map();
+const movementKeys = new Set(["w", "a", "s", "d", "arrowup", "arrowleft", "arrowdown", "arrowright"]);
 
-const movementKeys = new Set([
-	"w", "a", "s", "d",
-	"arrowup", "arrowleft", "arrowdown", "arrowright"
-]);
-
-export function setupInput(onInteract, onCancel, canMove) {
-	window.addEventListener("keydown", (event) => {
+export function setupInput(onInteract, canMove, directionButtons) {
+	window.addEventListener("keydown", event => {
+		if (!canMove() || event.altKey || event.ctrlKey || event.metaKey) return;
 		const key = event.key.toLowerCase();
-
 		if (movementKeys.has(key)) {
 			event.preventDefault();
-
-			if (canMove()) {
-				keys.add(key);
-			}
+			keys.add(key);
 		}
-
-		if ((key === "e" || key === "enter") && !event.repeat && canMove()) {
+		if (!event.repeat && (key === "e" || (key === "enter" && !event.target.closest?.("button, input")))) {
 			event.preventDefault();
 			onInteract();
 		}
+	});
+	window.addEventListener("keyup", event => keys.delete(event.key.toLowerCase()));
+	window.addEventListener("blur", clearInput);
+	document.addEventListener("visibilitychange", clearInput);
 
-		if (key === "escape" && !event.repeat) {
+	for (const button of directionButtons) {
+		button.addEventListener("pointerdown", event => {
+			if (!canMove()) return;
 			event.preventDefault();
-			onCancel();
+			button.setPointerCapture(event.pointerId);
+			touchKeys.set(event.pointerId, button.dataset.move);
+		});
+		for (const eventName of ["pointerup", "pointercancel", "lostpointercapture"]) {
+			button.addEventListener(eventName, event => touchKeys.delete(event.pointerId));
 		}
-	});
-
-	window.addEventListener("keyup", (event) => {
-		keys.delete(event.key.toLowerCase());
-	});
+	}
 }
 
 export function clearInput() {
 	keys.clear();
+	touchKeys.clear();
 }
 
 export function getMovementDirection() {
-	let x = 0;
-	let y = 0;
-
-	if (keys.has("w") || keys.has("arrowup")) {
-		y -= 1;
-	}
-
-	if (keys.has("s") || keys.has("arrowdown")) {
-		y += 1;
-	}
-
-	if (keys.has("a") || keys.has("arrowleft")) {
-		x -= 1;
-	}
-
-	if (keys.has("d") || keys.has("arrowright")) {
-		x += 1;
-	}
-
-	if (x === 0 && y === 0) {
-		return { x: 0, y: 0 };
-	}
-
-	const length = Math.hypot(x, y);
-
+	const active = new Set([...keys, ...touchKeys.values()]);
+	const x = Number(active.has("d") || active.has("arrowright")) - Number(active.has("a") || active.has("arrowleft"));
+	const y = Number(active.has("s") || active.has("arrowdown")) - Number(active.has("w") || active.has("arrowup"));
+	const length = Math.hypot(x, y) || 1;
 	return { x: x / length, y: y / length };
 }

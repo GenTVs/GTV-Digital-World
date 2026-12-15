@@ -1,52 +1,55 @@
-function drawTerminal(ctx, terminal) {
-	ctx.fillStyle = "#173c4f";
-	ctx.fillRect(terminal.x, terminal.y, terminal.width, terminal.height);
+import { canEnter } from "../rooms/index.js";
 
-	ctx.fillStyle = "#5bc0ff";
-	ctx.fillRect(terminal.x + 3, terminal.y + 3, terminal.width - 6, terminal.height - 8);
+export function drawGame(ctx, canvas, room, player, explorer, time) {
+	function rect(color, x, y, width, height) {
+		ctx.fillStyle = color;
+		ctx.fillRect(x, y, width, height);
+	}
 
-	ctx.fillStyle = "#08111f";
-	ctx.fillRect(terminal.x + 6, terminal.y + 6, terminal.width - 12, terminal.height - 13);
-}
+	const restored = explorer.completed === 8;
+	const accent = restored && room.name === "Central Hub" ? "#86fba6" : room.accent;
+	rect(room.floorColor, 0, 0, canvas.width, canvas.height);
 
-function drawDoor(ctx, door) {
-	ctx.fillStyle = "#472b70";
-	ctx.fillRect(door.x, door.y, door.width, door.height);
-
-	ctx.fillStyle = "#b36cff";
-	ctx.fillRect(door.x + 4, door.y + 4, door.width - 8, door.height - 8);
-}
-
-function drawRoom(ctx, canvas, room) {
-	ctx.fillStyle = "#08111f";
-	ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-	ctx.fillStyle = room.floorColor;
-	ctx.fillRect(8, 8, canvas.width - 16, canvas.height - 16);
-
-	ctx.fillStyle = "#31536f";
+	for (let y = 8; y < 172; y += 12) {
+		for (let x = 8; x < 312; x += 16) {
+			rect((x + y) % 5 ? "#ffffff08" : "#ffffff14", x, y, 15, 11);
+		}
+	}
+	rect("#07152155", 13, 73, 294, 35);
+	rect(accent, 14, 74, 292, 1);
+	rect(accent, 14, 106, 292, 1);
 
 	for (const wall of room.walls) {
-		ctx.fillRect(wall.x, wall.y, wall.width, wall.height);
+		rect("#071521", wall.x, wall.y, wall.width, wall.height);
+		rect("#385169", wall.x, wall.y, wall.width, 3);
+		if (wall.height > 8 && wall.width > 12) rect(accent, wall.x + 4, wall.y + 5, wall.width - 8, 2);
 	}
 
 	for (const object of room.interactables) {
-		if (object.type === "terminal") {
-			drawTerminal(ctx, object);
-		}
-
-		if (object.type === "door") {
-			drawDoor(ctx, object);
+		const { x, y, width, height, type, id } = object;
+		const lit = type !== "door" || canEnter(object.targetRoom, explorer.completed);
+		const collected = type === "fragment" && explorer.fragments.includes(id.replace(/-fragment$/, ""));
+		const ready = type !== "fragment" || explorer.repaired.includes(id.replace(/-fragment$/, ""));
+		rect("#071521", x, y + 3, width, height);
+		rect("#334b65", x, y, width, height - 2);
+		rect(lit ? accent : "#835565", x + 2, y + 2, width - 4, 2);
+		rect("#122130", x + 4, y + 5, width - 8, height - 9);
+		if (!collected && ready) {
+			rect(lit ? accent : "#bd6b71", x + 8, y + 8, 8, 3);
+			rect(lit ? "#f0ffff" : "#bd6b71", x + 11, y + 6, 2, 7);
 		}
 	}
-}
 
-function drawPlayer(ctx, player) {
-	ctx.fillStyle = "#ff8c42";
-	ctx.fillRect(Math.round(player.x), Math.round(player.y), player.width, player.height);
-}
-
-export function drawGame(ctx, canvas, room, player) {
-	drawRoom(ctx, canvas, room);
-	drawPlayer(ctx, player);
+	const x = Math.round(player.x);
+	const y = Math.round(player.y);
+	const step = player.walking ? Math.floor(time / 105) % 2 : 0;
+	rect("#07152199", x, y + 10, 12, 4);
+	rect("#16213b", x + 2, y + 9, 3, 3 + step);
+	rect("#16213b", x + 7, y + 9, 3, 4 - step);
+	rect("#e67b39", x + 2, y + 4, 8, 6);
+	rect("#ffc578", x + 3, y, 6, 6);
+	if (player.facing !== "up") {
+		const visor = player.facing === "left" ? 2 : player.facing === "right" ? 6 : 4;
+		rect("#21314c", x + visor, y + 2, 4, 2);
+	}
 }

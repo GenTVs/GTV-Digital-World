@@ -1,42 +1,17 @@
 import { rooms } from "../rooms/index.js";
 
-const loadedRooms = new Set(["hub"]);
-
-function wait(milliseconds) {
-	return new Promise((resolve) => setTimeout(resolve, milliseconds));
-}
+const pending = new Map();
 
 export function isRoomLoaded(roomId) {
-	return loadedRooms.has(roomId);
+	return Boolean(rooms[roomId]?.walls);
 }
 
-export async function loadRoom(roomId, onProgress = () => {}) {
-	if (loadedRooms.has(roomId)) {
-		return;
+export function loadRoom(roomId) {
+	if (isRoomLoaded(roomId)) return Promise.resolve(rooms[roomId]);
+	if (!pending.has(roomId)) {
+		const room = rooms[roomId];
+		pending.set(roomId, room.load().then(module => Object.assign(room, module.default))
+			.finally(() => pending.delete(roomId)));
 	}
-
-	const room = rooms[roomId];
-
-	onProgress(0);
-
-	for (let progress = 10; progress <= 100; progress += 10) {
-		await wait(room.loadTime / 10);
-		onProgress(progress);
-	}
-
-	loadedRooms.add(roomId);
-}
-
-export async function preloadRoom(roomId) {
-	if (loadedRooms.has(roomId)) {
-		return;
-	}
-
-	const room = rooms[roomId];
-
-	await wait(room.loadTime);
-
-	loadedRooms.add(roomId);
-
-	console.log(`Preloaded: ${room.name}`);
+	return pending.get(roomId);
 }

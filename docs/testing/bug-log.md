@@ -1,6 +1,11 @@
-# Open handoff findings
+# Release bug log
 
-- Deployment: built HTML requests /assets/ at the origin root. No Pages base configuration or deployment workflow is present. Verify scripts, styles, fonts and room assets under the repository subpath before release.
-- Loading: both rooms are statically imported. The first-visit bar measures elapsed time and the cache stores room IDs. The preload helper has no gameplay caller. Exercise actual resource readiness at the room milestone.
-- Input: movement keys clear on keyup, terminal opening and transition, but there is no blur handler. Verify focus loss while holding a direction during controls QA.
-- Typography: the CSS names Nunito and Dosis, but defines no font faces. Verify the local fonts load during polish.
+| Finding | Resolution |
+|---|---|
+| The build used root-only asset URLs. | Relative Vite base and a GitHub Pages workflow. The local smoke server serves the build under /GTV-Digital-World/. |
+| Loading progress was a timer and preloading had no caller. | Sector modules load as independent chunks. The first eligible sector begins preloading after each unlock. Door transitions share any in-flight request and recover from loading failures. |
+| Directional input could stay held after browser focus loss. | Clear movement on window blur, visibility changes, menus and transitions. Touch input releases on pointer cancellation and lost capture. |
+| Main CSS listed local font families without loading them. | Defined Nunito and Dosis font faces and bundled their upstream license files. |
+| Interact could ignore E after a menu restored focus to a button. | E works across gameplay focus targets. Enter still activates a focused button. |
+
+See [release review](release-review.md) for the publication gate.

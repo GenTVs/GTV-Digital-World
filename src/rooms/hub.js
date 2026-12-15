@@ -1,40 +1,12 @@
-export const hub = {
-	name: "Central Hub",
-	floorColor: "#102033",
-	loadTime: 0,
+import { door, fixture, room } from "./layout.js";
 
-	walls: [
-		{ x: 0, y: 0, width: 320, height: 8 },
-		{ x: 0, y: 172, width: 320, height: 8 },
-		{ x: 0, y: 0, width: 8, height: 180 },
-		{ x: 312, y: 0, width: 8, height: 180 },
-		{ x: 70, y: 50, width: 60, height: 12 },
-		{ x: 190, y: 115, width: 60, height: 12 }
-	],
-
-	interactables: [
-		{
-			type: "terminal",
-			x: 260,
-			y: 40,
-			width: 24,
-			height: 20,
-			interactionRange: 10,
-			solid: true,
-			label: "Open Terminal"
-		},
-		{
-			type: "door",
-			x: 292,
-			y: 76,
-			width: 20,
-			height: 28,
-			interactionRange: 12,
-			solid: false,
-			label: "Enter Test Room",
-			targetRoom: "test-room",
-			targetX: 36,
-			targetY: 84
-		}
-	]
-};
+export const hub = room("Central Hub", "#142638", "#56c9ec", [
+	{ x: 94, y: 54, width: 32, height: 12 }, { x: 194, y: 54, width: 32, height: 12 },
+	{ x: 114, y: 126, width: 92, height: 10 }
+], [
+	fixture("core", "Access Core Terminal", 148, 35),
+	door("Mission Terminal", "mission-terminal", 284, 78, 38, 84),
+	door("Developer Lab", "developer-lab", 12, 78, 38, 84),
+	door("Community Hall", "community-hall", 66, 143, 38, 84),
+	door("Arcade", "arcade", 230, 143, 38, 84)
+]);

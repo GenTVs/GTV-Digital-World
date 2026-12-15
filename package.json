@@ -1,13 +1,14 @@
 {
 	"name": "gtv-digital-world",
 	"private": true,
-	"version": "0.0.0",
+	"version": "1.0.0",
 	"description": "",
 	"directories": {
 		"doc": "docs"
 	},
 	"scripts": {
 		"dev": "vite",
+		"test": "node --test",
 		"build": "vite build",
 		"preview": "vite preview"
 	},

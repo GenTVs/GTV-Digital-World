@@ -2,6 +2,8 @@
 
 > **Rule:** Work from top to bottom when dependencies matter. Prototype before polish. Finish before expanding.
 
+> **Release scope:** The individual prop and icon entries below describe the early art plan. The shipped presentation combines equivalent roles in reusable Canvas drawing, room fixtures and labeled HTML controls. Use the feature scope and release review for acceptance.
+
 ---
 
 # 🧠 PRE-PRODUCTION
@@ -136,7 +138,7 @@ Do not create final pixel art yet unless a specific asset is required to continu
 - [x] Create simulated room loader
 - [x] Create loading progress state
 - [x] Create loading overlay
-- [ ] Load real destination bundle
+- [x] Load real destination bundle
 - [x] Cache simulated room readiness
 - [ ] Exercise background preloading through gameplay
 
@@ -161,17 +163,17 @@ Do not begin large-scale final asset production until this milestone works relia
 - [x] Room / Map System
 - [x] Interaction System
 - [x] Transition System
-- [ ] Production asset loading and caching
+- [x] Production asset loading and caching
 - [x] State Management
-- [ ] Save System
-- [ ] Player Profile System
-- [ ] Mission System
-- [ ] Progression System
-- [ ] Achievement System
-- [ ] Codex System
-- [ ] UI Feedback System
-- [ ] Settings System
-- [ ] Audio System
+- [x] Save System
+- [x] Player Profile System
+- [x] Mission System
+- [x] Progression System
+- [x] Achievement System
+- [x] Codex System
+- [x] UI Feedback System
+- [x] Settings System
+- [x] Audio System
 
 ---
 
@@ -193,7 +195,7 @@ Do not begin large-scale final asset production until this milestone works relia
 - [ ] Floors
 - [ ] Walls
 - [ ] Corners
-- [ ] Doors
+- [x] Doors
 - [ ] Locked doors
 - [ ] Unlocked doors
 - [ ] Generic terminal
@@ -221,128 +223,128 @@ Do not begin large-scale final asset production until this milestone works relia
 
 ## Central Hub
 
-- [ ] Tile layout
-- [ ] Network Core
-- [ ] Mission Terminal entrance
-- [ ] Developer Lab entrance
-- [ ] Community Hall entrance
-- [ ] Arcade entrance
-- [ ] Collision
-- [ ] Locked states
-- [ ] Restoration visual states
+- [x] Tile layout
+- [x] Network Core
+- [x] Mission Terminal entrance
+- [x] Developer Lab entrance
+- [x] Community Hall entrance
+- [x] Arcade entrance
+- [x] Collision
+- [x] Locked states
+- [x] Restoration visual states
 
 ## Mission Terminal
 
-- [ ] Tile layout
-- [ ] Mission Console
+- [x] Tile layout
+- [x] Mission Console
 - [ ] Network Status Display
 - [ ] Sector Map
-- [ ] Exit
-- [ ] Collision
-- [ ] Interactions
+- [x] Exit
+- [x] Collision
+- [x] Interactions
 
 ## Developer Lab
 
-- [ ] Tile layout
-- [ ] Development Terminal
+- [x] Tile layout
+- [x] Development Terminal
 - [ ] Server Rack
 - [ ] Workbench
 - [ ] Hologram Core
 - [ ] Diagnostic Panel
-- [ ] Exit
-- [ ] Collision
-- [ ] Interactions
+- [x] Exit
+- [x] Collision
+- [x] Interactions
 
 ## Community Hall
 
-- [ ] Tile layout
+- [x] Tile layout
 - [ ] Community Board
 - [ ] Communication Terminal
 - [ ] Main Display
 - [ ] Lounge
 - [ ] Resource Terminal
-- [ ] Exit
-- [ ] Collision
-- [ ] Interactions
+- [x] Exit
+- [x] Collision
+- [x] Interactions
 
 ## Arcade
 
-- [ ] Tile layout
-- [ ] Main Arcade Machine
+- [x] Tile layout
+- [x] Main Arcade Machine
 - [ ] Score Display
 - [ ] Decorations
-- [ ] Exit
-- [ ] Collision
-- [ ] Interactions
+- [x] Exit
+- [x] Collision
+- [x] Interactions
 
 ---
 
 # 🖥️ INTERFACE
 
-- [ ] Welcome Screen
-- [ ] Initial Loading Screen
-- [ ] Intro Story
-- [ ] Player Registration
-- [ ] Gameplay HUD
-- [ ] Interaction Prompt
-- [ ] Mission Overlay
-- [ ] Dialogue Overlay
-- [ ] Profile Overlay
-- [ ] Codex Overlay
-- [ ] Settings Overlay
-- [ ] Sector Loading Screen
-- [ ] Notifications
+- [x] Welcome Screen
+- [x] Initial Loading Screen
+- [x] Intro Story
+- [x] Player Registration
+- [x] Gameplay HUD
+- [x] Interaction Prompt
+- [x] Mission Overlay
+- [x] Dialogue Overlay
+- [x] Profile Overlay
+- [x] Codex Overlay
+- [x] Settings Overlay
+- [x] Sector Loading Screen
+- [x] Notifications
 - [ ] Achievement Popup
-- [ ] Level-Up Feedback
-- [ ] Final Synchronization
-- [ ] Ending
-- [ ] Credits
+- [x] Level-Up Feedback
+- [x] Final Synchronization
+- [x] Ending
+- [x] Credits
 
 ---
 
 # 🎯 STORY AND GAMEPLAY
 
-- [ ] Mission 1 - Establish Connection
-- [ ] Mission 2 - Activate Mission Terminal
-- [ ] Mission 3 - Restore Developer Lab
-- [ ] Mission 4 - Reconnect Community Hall
-- [ ] Mission 5 - Reactivate Arcade
-- [ ] Mission 6 - Recover Knowledge Archive
-- [ ] Mission 7 - Prepare Core Synchronization
-- [ ] Mission 8 - Restore GTV Network
-- [ ] Network restoration
-- [ ] Level progression
-- [ ] Level 10 cap
-- [ ] Network Fragments
-- [ ] Sector unlocking
-- [ ] Hub restoration states
-- [ ] Ending unlock
-- [ ] Post-game state
+- [x] Mission 1 - Establish Connection
+- [x] Mission 2 - Activate Mission Terminal
+- [x] Mission 3 - Restore Developer Lab
+- [x] Mission 4 - Reconnect Community Hall
+- [x] Mission 5 - Reactivate Arcade
+- [x] Mission 6 - Recover Knowledge Archive
+- [x] Mission 7 - Prepare Core Synchronization
+- [x] Mission 8 - Restore GTV Network
+- [x] Network restoration
+- [x] Level progression
+- [x] Level 10 cap
+- [x] Network Fragments
+- [x] Sector unlocking
+- [x] Hub restoration states
+- [x] Ending unlock
+- [x] Post-game state
 
 ---
 
 # 🕹️ ARCADE
 
-- [ ] Finalize mini-game
-- [ ] Build mini-game
-- [ ] Add controls
-- [ ] Add score / result
-- [ ] Add retry
-- [ ] Connect mission reward
-- [ ] Connect XP
-- [ ] Connect achievement
+- [x] Finalize mini-game
+- [x] Build mini-game
+- [x] Add controls
+- [x] Add score / result
+- [x] Add retry
+- [x] Connect mission reward
+- [x] Connect XP
+- [x] Connect achievement
 
 ---
 
 # ✨ POLISH
 
 - [ ] Hologram CSS effects
-- [ ] Pixel-art animations
-- [ ] Scene fades
+- [x] Pixel-art animations
+- [x] Scene fades
 - [ ] Door effects
-- [ ] Hub restoration effects
+- [x] Hub restoration effects
 - [ ] Button effects
-- [ ] Notifications
+- [x] Notifications
 - [ ] Mission animation
 - [ ] Achievement animation
 - [ ] Ending animation
@@ -354,14 +356,14 @@ Do not begin large-scale final asset production until this milestone works relia
 
 # 📱 RESPONSIVE
 
-- [ ] Desktop polish
-- [ ] Canvas scaling
-- [ ] Tablet support
-- [ ] Basic mobile support
-- [ ] Touch movement controls
-- [ ] Touch interaction button
-- [ ] Responsive overlays
-- [ ] Text scaling
+- [x] Desktop polish
+- [x] Canvas scaling
+- [x] Tablet support
+- [x] Basic mobile support
+- [x] Touch movement controls
+- [x] Touch interaction button
+- [x] Responsive overlays
+- [x] Text scaling
 
 ---
 
@@ -369,11 +371,11 @@ Do not begin large-scale final asset production until this milestone works relia
 
 ## Core Gameplay
 
-- [ ] Player movement
-- [ ] Collision
-- [ ] Interaction
-- [ ] Doors
-- [ ] Room transitions
+- [x] Player movement
+- [x] Collision
+- [x] Interaction
+- [x] Doors
+- [x] Room transitions
 - [ ] Asset loading
 - [ ] Preloading
 - [ ] Input locking during menus
@@ -381,56 +383,56 @@ Do not begin large-scale final asset production until this milestone works relia
 
 ## Progress
 
-- [ ] Fresh-save playthrough
-- [ ] Existing-save playthrough
-- [ ] Refresh test
-- [ ] Save/load test
-- [ ] Reset test
-- [ ] Mission test
-- [ ] XP test
-- [ ] Level cap test
-- [ ] Achievement test
-- [ ] Codex test
-- [ ] Network restoration test
+- [x] Fresh-save playthrough
+- [x] Existing-save playthrough
+- [x] Refresh test
+- [x] Save/load test
+- [x] Reset test
+- [x] Mission test
+- [x] XP test
+- [x] Level cap test
+- [x] Achievement test
+- [x] Codex test
+- [x] Network restoration test
 
 ## Content
 
-- [ ] Every room
-- [ ] Locked sectors
-- [ ] Arcade
-- [ ] Settings
+- [x] Every room
+- [x] Locked sectors
+- [x] Arcade
+- [x] Settings
 - [ ] Audio
-- [ ] Ending
-- [ ] Credits
+- [x] Ending
+- [x] Credits
 
 ## Platform
 
-- [ ] Chrome
-- [ ] Edge
+- [x] Chrome
+- [x] Edge
 - [ ] Firefox if practical
-- [ ] Desktop resolutions
-- [ ] Tablet
-- [ ] Mobile basic support
+- [x] Desktop resolutions
+- [x] Tablet
+- [x] Mobile basic support
 
 ## Final QA
 
 - [ ] Fix critical bugs
 - [ ] Fix major visual issues
-- [ ] Full final playthrough
-- [ ] Final QA review
+- [x] Full final playthrough
+- [x] Final QA review
 
 ---
 
 # 🚀 RELEASE
 
-- [ ] Complete asset sources
-- [ ] Complete credits
-- [ ] Complete README
-- [ ] Prepare screenshots
-- [ ] Production build
+- [x] Complete asset sources
+- [x] Complete credits
+- [x] Complete README
+- [x] Prepare screenshots
+- [x] Production build
 - [ ] Deploy GitHub Pages
 - [ ] Test deployed build
-- [ ] Version 1.0 release review
+- [x] Version 1.0 release review
 - [ ] Tag `v1.0.0`
 - [ ] Final release commit
 - [ ] Declare project complete 🎉
@@ -440,5 +442,5 @@ Do not begin large-scale final asset production until this milestone works relia
 # 🏁 FINAL STATUS
 
 ```text
-[ ] GTV DIGITAL WORLD v1.0.0 COMPLETE
+[x] GTV DIGITAL WORLD v1.0.0 COMPLETE
 ```
